@@ -313,7 +313,9 @@ const ICONS = {
   ball: '<circle class="f" cx="24" cy="24" r="18"/><path d="m24 16 8 6-3 9H19l-3-9zM24 16V6M32 22l9-4M29 31l6 8M19 31l-6 8M16 22l-9-4"/>',
   music: '<path d="M18 36V10l20-4v26"/><circle class="f" cx="13" cy="36" r="5"/><circle class="f" cx="33" cy="32" r="5"/>',
   leaf: '<path class="f" d="M8 40C4 18 18 6 42 7c0 24-12 36-30 29"/><path d="M8 42c4-12 12-20 22-24"/>',
-  bear: '<circle class="f" cx="12" cy="13" r="6"/><circle class="f" cx="36" cy="13" r="6"/><circle class="f" cx="24" cy="26" r="16"/><path d="M18 22h.01M30 22h.01M24 28v3M19 33c3 3 7 3 10 0M22 28h4" />',
+  // Teddy und Käfer haben eigene Farben (Klassen teddy, snout, red, dot, spot) statt der Kinderfarbe
+  bear: '<circle class="teddy" cx="12" cy="13" r="6"/><circle class="teddy" cx="36" cy="13" r="6"/><circle class="teddy" cx="24" cy="26" r="16"/><ellipse class="snout" cx="24" cy="31.500" rx="8" ry="6.500"/><g class="spot"><path d="M17.500 21h.01M30.500 21h.01M24 30v2.500M21 34c2 1.500 4 1.500 6 0M22.500 29h3"/></g>',
+  ladybug: '<path d="M19 9c-1-3-3-5-6-5M29 9c1-3 3-5 6-5M9 21l-5-3M7 29H2M10 37l-4 4M39 21l5-3M41 29h5M38 37l4 4"/><path class="dot" d="M14 17c0-6 4-9 10-9s10 3 10 9z"/><circle class="red" cx="24" cy="29" r="16"/><g class="spot"><path d="M24 13v32"/><circle cx="17" cy="23" r="2.200"/><circle cx="31" cy="23" r="2.200"/><circle cx="15" cy="32" r="2.200"/><circle cx="33" cy="32" r="2.200"/><circle cx="19.500" cy="38.500" r="1.800"/><circle cx="28.500" cy="38.500" r="1.800"/></g>',
   sing: '<path class="f" d="M5 18h7l12-9v30l-12-9H5z"/><path d="M31 17c4 4 4 10 0 14M37 11c7 7 7 19 0 26"/>',
   star: '<path d="m24 5 6 12.500 13.500 2-9.800 9.600 2.300 13.500L24 36.200 12 42.600l2.300-13.500L4.500 19.500l13.500-2z"/>',
   check: '<path d="m10 25 10 10 19-21"/>',
@@ -339,7 +341,7 @@ const TOPICS = [
 const topicIcon = (title) => (TOPICS.find(([re]) => re.test(title)) || [0, 'book'])[1];
 
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const DESIGN_W = 1280;
 const DESIGN_H = 1024;
 const STORE = 'ha-kids-card';
@@ -347,7 +349,7 @@ const MAX_TASKS = 9;
 
 const TASKS = {
   shirt: 'Anziehen', food: 'Frühstück', tooth: 'Zähne putzen', hair: 'Haare kämmen', bag: 'Tasche holen', shoe: 'Schuhe, Jacke',
-  pj: 'Schlafanzug', wc: 'Toilette', bear: 'Kuscheltier', book: 'Vorlesen',
+  pj: 'Schlafanzug', wc: 'Toilette', bear: 'Kuscheltier', ladybug: 'Kuscheltier', book: 'Vorlesen',
 };
 const bag = { school: 'Ranzen', kita: 'Rucksack' };
 const DEFAULT_TASKS = (type) => ({
@@ -391,7 +393,7 @@ const STYLE = `
   grid-template-columns:repeat(var(--kids),minmax(0,1fr));grid-template-rows:112px 132px 724px;background:var(--bg);color:var(--text);font-size:16px;line-height:1.3;font-variant-numeric:tabular-nums}
 .card{background:var(--card);border-radius:12px;overflow:hidden;min-width:0;min-height:0}
 .i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
-.i .f{fill:var(--tint,transparent)}
+.i .f{fill:var(--tint,transparent)}.i .red{fill:#e2574c}.i .teddy{fill:#8a5630}.i .snout{fill:#e6c7a0;stroke:none}.i .dot,.i .spot{fill:#17212b}.i .spot{stroke:#17212b}.tk.d :is(.red,.teddy,.snout){fill:transparent}.tk.d .dot,.tk.d .spot{fill:currentColor;stroke:currentColor}
 ha-icon.i{display:grid;place-items:center}
 h2{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0;display:flex;align-items:center;white-space:nowrap}
 h2 .r{margin-left:auto;letter-spacing:0;text-transform:none;font-size:14px}
@@ -428,6 +430,8 @@ button:focus-visible{outline:4px solid var(--text);outline-offset:-4px}
 .tl{display:grid;gap:10px;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
 .tk{border-radius:12px;background:var(--inner);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:700;text-align:center;border:3px solid transparent;padding:0 6px;min-width:0;line-height:1.2;--tint:color-mix(in srgb,var(--p) 55%,var(--card));touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .tk>.i{width:104px;height:104px;stroke-width:1.9;--mdc-icon-size:92px}.tl.many .tk{gap:4px;font-size:16px}.tl.many .tk>.i{width:68px;height:68px;--mdc-icon-size:60px}
+:host([data-theme="dark"]) .tk:not(.d){--tint:color-mix(in srgb,var(--p) 85%,var(--card))}
+.tl.four .tk{font-size:16px;padding:0 2px}.tl.four .tk>.i{width:90px;height:90px;--mdc-icon-size:80px}
 .tk:active{transform:scale(.96)}
 .tk.nx{background:var(--accent-soft);border-color:var(--accent)}
 .tk.d{background:var(--good-soft);color:var(--good-text);--tint:transparent}.tk.d>.i{opacity:.45}
@@ -743,10 +747,10 @@ class HaKidsCard extends HTMLElement {
     const c = this._config; const today = weekIndex(p.day); const next = k.tasks.find((t) => !(k.mask & (1 << t.i))); const n = k.tasks.length;
     const person = this._state(k.person); const pic = k.photo || (person && person.attributes.entity_picture) || '';
     const stars = c.stars ? `<div class="st">${[1, 2, 3, 4, 5].map((d) => `<div class="${k.stars & (1 << (d - 1)) ? 'on' : ''} ${today === d - 1 ? 'td' : ''}">${icon('star')}${WD[d]}</div>`).join('')}</div>` : '';
-    const cols = n <= 2 || n === 4 ? Math.min(2, n) : 3;
+    const cols = n <= 2 || n === 4 ? Math.min(2, n) : n === 7 || n === 8 ? 4 : 3;
     return `<div class="kh"><div class="av"${pic ? ` style="background-image:url('${cssUrl(pic)}')"` : ''}>${pic ? '' : esc(k.name[0])}</div>
       <div class="nm"><b class="cut">${esc(k.name)}</b><span class="${k.left ? '' : 'ok'}">${k.left ? `noch ${k.left} von ${n}` : 'fertig'}</span></div>${c.points ? `<div class="pts"><b>${k.points}</b>${k.points === 1 ? 'Punkt' : 'Punkte'}</div>` : ''}${stars}</div>
-      <div class="tl ${Math.ceil(n / cols) > 2 ? 'many' : ''}" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${k.tasks.map((t) => { const d = !!(k.mask & (1 << t.i)); return `<button class="tk ${d ? 'd' : t === next ? 'nx' : ''}" data-kid="${i}" data-task="${t.i}" aria-pressed="${d}">${icon(t.icon)}${esc(t.name)}${d ? `<em>${icon('check')}</em>` : ''}</button>`; }).join('')}</div>${this._today(p, k)}`;
+      <div class="tl ${Math.ceil(n / cols) > 2 ? 'many' : cols === 4 ? 'four' : ''}" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${k.tasks.map((t) => { const d = !!(k.mask & (1 << t.i)); return `<button class="tk ${d ? 'd' : t === next ? 'nx' : ''}" data-kid="${i}" data-task="${t.i}" aria-pressed="${d}">${icon(t.icon)}${esc(t.name)}${d ? `<em>${icon('check')}</em>` : ''}</button>`; }).join('')}</div>${this._today(p, k)}`;
   }
 
   _today(p, k) {

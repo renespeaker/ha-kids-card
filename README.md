@@ -55,7 +55,7 @@ Bis `swap` (12:00) zeigt die Karte den Morgen und den heutigen Tag, danach den A
 | `pickup` | Abholzeit oder freier Text |
 | `morning`, `evening` | eigene Aufgaben, höchstens 9: Symbolname oder `{icon, name, workday}` |
 
-Symbole: `shirt`, `food`, `tooth`, `hair`, `bag`, `shoe`, `pj`, `wc`, `bear`, `book`, `star`, `glove`, `hat`, `jack`, `boot`, `ball`, `music`, `art`, `heart` und jedes `mdi:`-Symbol. Neue Aufgaben am besten hinten anfügen, die Häkchen des laufenden Tages hängen an der Reihenfolge.
+Symbole: `shirt`, `food`, `tooth`, `hair`, `bag`, `shoe`, `pj`, `wc`, `bear`, `ladybug` (Marienkäfer), `book`, `star`, `glove`, `hat`, `jack`, `boot`, `ball`, `music`, `art`, `heart` und jedes `mdi:`-Symbol. Neue Aufgaben am besten hinten anfügen, die Häkchen des laufenden Tages hängen an der Reihenfolge.
 
 ## Entwicklung
 
