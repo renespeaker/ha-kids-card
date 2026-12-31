@@ -22,8 +22,8 @@ export const ICONS = {
   ball: '<circle class="f" cx="24" cy="24" r="18"/><path d="m24 16 8 6-3 9H19l-3-9zM24 16V6M32 22l9-4M29 31l6 8M19 31l-6 8M16 22l-9-4"/>',
   music: '<path d="M18 36V10l20-4v26"/><circle class="f" cx="13" cy="36" r="5"/><circle class="f" cx="33" cy="32" r="5"/>',
   leaf: '<path class="f" d="M8 40C4 18 18 6 42 7c0 24-12 36-30 29"/><path d="M8 42c4-12 12-20 22-24"/>',
-  bear: '<circle class="f" cx="12" cy="13" r="6"/><circle class="f" cx="36" cy="13" r="6"/><circle class="f" cx="24" cy="26" r="16"/><path d="M18 22h.01M30 22h.01M24 28v3M19 33c3 3 7 3 10 0M22 28h4" />',
-  // eigene Farbe (Klassen red, dot, spot), damit der Käfer auch in der Kinderfarbe rot bleibt
+  // Teddy und Käfer haben eigene Farben (Klassen teddy, snout, red, dot, spot) statt der Kinderfarbe
+  bear: '<circle class="teddy" cx="12" cy="13" r="6"/><circle class="teddy" cx="36" cy="13" r="6"/><circle class="teddy" cx="24" cy="26" r="16"/><ellipse class="snout" cx="24" cy="31.500" rx="8" ry="6.500"/><g class="spot"><path d="M17.500 21h.01M30.500 21h.01M24 30v2.500M21 34c2 1.500 4 1.500 6 0M22.500 29h3"/></g>',
   ladybug: '<path d="M19 9c-1-3-3-5-6-5M29 9c1-3 3-5 6-5M9 21l-5-3M7 29H2M10 37l-4 4M39 21l5-3M41 29h5M38 37l4 4"/><path class="dot" d="M14 17c0-6 4-9 10-9s10 3 10 9z"/><circle class="red" cx="24" cy="29" r="16"/><g class="spot"><path d="M24 13v32"/><circle cx="17" cy="23" r="2.200"/><circle cx="31" cy="23" r="2.200"/><circle cx="15" cy="32" r="2.200"/><circle cx="33" cy="32" r="2.200"/><circle cx="19.500" cy="38.500" r="1.800"/><circle cx="28.500" cy="38.500" r="1.800"/></g>',
   sing: '<path class="f" d="M5 18h7l12-9v30l-12-9H5z"/><path d="M31 17c4 4 4 10 0 14M37 11c7 7 7 19 0 26"/>',
   star: '<path d="m24 5 6 12.500 13.500 2-9.800 9.600 2.300 13.500L24 36.200 12 42.600l2.300-13.500L4.500 19.500l13.500-2z"/>',
