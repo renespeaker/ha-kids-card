@@ -1,0 +1,43 @@
+# Ganze Ansicht fürs Wall Panel. Alle Entitäten, Namen und Zeiten sind Platzhalter.
+# Einfügen: Ansicht bearbeiten → ⋮ → Im YAML-Editor bearbeiten → alles ersetzen.
+type: panel
+title: Kinder
+path: kinder
+icon: mdi:star-face
+cards:
+  - type: custom:ha-kids-card
+    theme: auto
+    weather: weather.forecast_home
+    store: input_text.kinderkarte   # Helfer „Text“: Häkchen, Punkte und Sterne auf allen Geräten
+    leave:
+      arrive_by: "07:50"
+      travel: sensor.fahrzeit_zuhause_schule
+      usual: 12
+      buffer: 5
+      kita: "08:15"                 # Losfahren an Tagen, an denen nur die KiTa offen ist
+    wake: "06:45"
+    evening:
+      - {time: "17:00", name: Abendessen, to: zum Abendessen, icon: food}
+      - {time: "18:00", name: Fertig machen, to: zum Fertigmachen, icon: tooth}
+      - {time: "18:30", name: Vorlesen, to: zum Vorlesen, icon: book}
+      - {time: "19:30", name: Schlafen, to: zum Schlafen, icon: bed}
+    kids:
+      - name: Mia
+        type: school
+        person: person.mia
+        lessons: calendar.stundenplan
+        dates: calendar.schultermine
+      - name: Ben
+        type: kita
+        person: person.ben
+        calendar: calendar.kita
+        hide: [Freispiel, Mittagessen]
+        rain: Matschhose
+        pickup: "16:00"
+        morning:                    # eigene Aufgaben, sonst gilt die eingebaute Liste
+          - shirt
+          - food
+          - tooth
+          - hair
+          - {icon: bag, name: Rucksack holen, workday: true}
+          - {icon: shoe, name: "Schuhe, Jacke", workday: true}
